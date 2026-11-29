@@ -56,7 +56,7 @@ export const CardDisplay: React.FC<CardDisplayProps> = ({
 
   return (
     <div className="card-wrapper">
-      <div className={frameClass}>
+      <div className={frameClass} style={isGenerated ? { aspectRatio: "9 / 16" } : undefined}>
         
         {/* Loading Spinner */}
         {showLoading && (
