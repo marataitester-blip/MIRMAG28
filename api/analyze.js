@@ -1,3 +1,4 @@
+import analyzeMirror from '../analyze.js';
 // api/analyze.js - ФИНАЛЬНАЯ РАБОЧАЯ ВЕРСИЯ
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -5,6 +6,12 @@ export default async function handler(req, res) {
   }
 
   try {
+    if (typeof req.body?.userRequest === 'string' && req.body.userRequest.trim()) {
+      const response = await analyzeMirror(new Request('https://localhost/api/analyze', {
+        method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(req.body)
+      }));
+      return res.status(response.status).json(await response.json());
+    }
     const { description } = req.body;
 
     if (!description || typeof description !== 'string' || description.trim().length === 0) {
