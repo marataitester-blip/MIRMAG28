@@ -1,3 +1,4 @@
+import { drawPortrait, portraitInstruction } from './lib/portrait.js';
 
 export const config = {
   runtime: 'edge',
@@ -134,7 +135,7 @@ export default async function handler(req) {
               "card_name": "Название карты (RU)",
               "keyword": "Ключевое слово",
               "interpretation": "Глубокое психологическое толкование состояния (RU, 3-4 предложения)",
-              "image_prompt": "Описание сюрреалистичной картины в стиле Astral Tarot, отражающей суть карты (EN)"
+              "image_prompt": "${portraitInstruction}"
             }`
           },
           {
@@ -192,9 +193,7 @@ export default async function handler(req) {
         deckImageUrl = DECK_IMAGES[0];
     }
 
-    // 3. Generate Unique Portrait URL (Pollinations)
-    const promptEncoded = encodeURIComponent(parsedData.image_prompt);
-    const generatedImageUrl = `https://image.pollinations.ai/prompt/${promptEncoded}?model=turbo&width=768&height=1024&nologo=true`;
+    const generatedImageUrl = await drawPortrait(parsedData.image_prompt);
 
     // 4. Return Response
     return new Response(JSON.stringify({
