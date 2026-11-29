@@ -112,14 +112,14 @@ export default async function handler(req) {
     }
 
     // 1. Call Groq API (Llama 3.3)
-    const groqResponse = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    const requestCompletion = model => fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${process.env.GROQ_API_KEY}`,
       },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
+        model,
         messages: [
           {
             role: 'system',
@@ -148,6 +148,17 @@ export default async function handler(req) {
       }),
     });
 
+    let groqResponse = await requestCompletion(process.env.GROQ_MODEL || 'llama-3.3-70b-versatile');
+    if (groqResponse.status === 404) {
+      const models = await fetch('https://api.groq.com/openai/v1/models', {
+        headers: { Authorization: 'Bearer ' + process.env.GROQ_API_KEY }
+      });
+      if (models.ok) {
+        const { data } = await models.json();
+        const candidate = ['llama-3.1-8b-instant', 'openai/gpt-oss-120b', 'openai/gpt-oss-20b'].find(id => data.some(m => m.id === id));
+        if (candidate) groqResponse = await requestCompletion(candidate);
+      }
+    }
     if (!groqResponse.ok) {
       const errText = await groqResponse.text();
       console.error('Groq API Error:', errText);
