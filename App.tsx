@@ -148,7 +148,7 @@ export default function App() {
                             disabled={!input.trim()}
                             className="btn-primary"
                         >
-                            <span>{festive ? 'Посмотреть в зеркальце' : '🚀 GROQ FAST'}</span>
+                            <span>Получить отражение</span>
                             <Sparkles size={20} />
                         </button>
                     </div>
@@ -173,7 +173,7 @@ export default function App() {
               Обращение к коллективному бессознательному...
             </h3>
             <p style={{color: 'var(--text-muted)'}}>
-                Анализ архетипов и формирование образа (Groq Llama-3)
+                Зеркальце проявляет ваш образ…
             </p>
           </div>
         )}
