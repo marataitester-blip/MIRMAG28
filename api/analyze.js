@@ -1,3 +1,4 @@
+import { drawPortrait, portraitInstruction } from '../lib/portrait.js';
 import analyzeMirror from '../analyze.js';
 // api/analyze.js - ФИНАЛЬНАЯ РАБОЧАЯ ВЕРСИЯ
 export default async function handler(req, res) {
@@ -49,7 +50,7 @@ JSON ТОЛЬКО:
   "card_id": <число 0-79>,
   "card_name": "<русский>",
   "interpretation": "<150-200 слов, психологический анализ Юнга+Леви>",
-  "image_prompt": "<30-50 слов, английский, архетипальный>"
+  "image_prompt": "${portraitInstruction}"
 }`;
 
     const userMessage = `Проанализируй эту ситуацию и выбери карту Таро (ID 0-79):
@@ -106,8 +107,7 @@ JSON ТОЛЬКО:
       return res.status(500).json({ error: 'Missing required fields' });
     }
 
-    const encodedPrompt = encodeURIComponent(image_prompt);
-    const imageUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?model=turbo&width=768&height=1024&nologo=true`;
+    const imageUrl = await drawPortrait(image_prompt);
 
     res.status(200).json({
       card_id,
