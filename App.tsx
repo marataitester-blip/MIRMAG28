@@ -3,6 +3,8 @@ import { AnalysisResult, AnalysisStep } from './types';
 import { CardDisplay } from './components/CardDisplay';
 import { Sparkles, RefreshCcw, ShieldCheck, Volume2, Square } from 'lucide-react';
 
+const festive = new URLSearchParams(window.location.search).get('season') === '2027';
+
 export default function App() {
   const [input, setInput] = useState('');
   const [step, setStep] = useState<AnalysisStep>(AnalysisStep.IDLE);
@@ -121,8 +123,8 @@ export default function App() {
       
       {/* Header */}
       <header className="header">
-        <h1>Astral Hero</h1>
-        <p>Психологический Портрет</p>
+        <h1>{festive ? 'Свет мой, зеркальце' : 'Astral Hero'}</h1>
+        <p>{festive ? 'Ваш новогодний портрет · 2027' : 'Психологический Портрет'}</p>
       </header>
 
       {/* Main Content */}
@@ -132,7 +134,7 @@ export default function App() {
             <div>
                 <div className="input-card">
                     <label className="input-label">
-                        Опишите ваше состояние или ситуацию
+                        {festive ? 'С каким чувством вы встречаете Новый год?' : 'Опишите ваше состояние или ситуацию'}
                     </label>
                     <textarea
                         className="styled-textarea"
@@ -146,7 +148,7 @@ export default function App() {
                             disabled={!input.trim()}
                             className="btn-primary"
                         >
-                            <span>🚀 GROQ FAST</span>
+                            <span>{festive ? 'Посмотреть в зеркальце' : '🚀 GROQ FAST'}</span>
                             <Sparkles size={20} />
                         </button>
                     </div>
