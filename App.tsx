@@ -50,7 +50,7 @@ export default function App() {
       }
 
       // 3. Validate Data Integrity (Crucial!)
-      if (!data.generatedImageUrl || !data.interpretation) {
+      if (!data.card || !data.interpretation) {
         console.error("Bad response format:", data);
         throw new Error("Сервер вернул неполные данные (нет изображения или толкования)");
       }
@@ -199,7 +199,7 @@ export default function App() {
                     />
                 )}
                 
-                {result.generatedImageUrl && (
+                {result.generatedImageUrl ? (
                     <CardDisplay 
                         imageSrc={result.generatedImageUrl}
                         title="Ваш Портрет"
@@ -207,7 +207,7 @@ export default function App() {
                         isGenerated={true}
                         isLoading={false} 
                     />
-                )}
+                ) : <p role="status">Портрет сейчас недоступен. Ваша карта и толкование готовы.</p>}
             </div>
 
             {/* Interpretation Text */}
